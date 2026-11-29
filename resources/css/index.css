@@ -132,9 +132,10 @@ body {
   margin-top: 10px;
   margin-left: -20px;
   z-index: 1;
-  padding: 10px;
+  padding: 10px 26px 10px 10px;
   resize: none;
   position: relative;
+  container-type: inline-size;
 }
 
 .explorer-resize-handle {
@@ -149,14 +150,34 @@ body {
 
 .explorer h1 {
   margin-top: 0%;
-  font-size:large;
+  font-size: clamp(10px, 12cqi, 18px);
   font-weight: 100;
 }
 
 .menu {
-  width: 12vw;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+}
+
+#menu-toggle,
+#sub-menu-toggle {
+  width: 100%;
+  min-width: 0;
+}
+
+#sub-menu-toggle {
+  width: calc(100% - 10px);
+}
+
+.explorer h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(10px, 12cqi, 16px);
 }
 
 .sub-menu-item button {
@@ -243,6 +264,7 @@ body {
   min-height: 0;
   overflow: hidden;
   margin-left: 10px;
+  width: calc(100% - 10px);
 }
 
 .sub-menu-files-inner a {
@@ -260,7 +282,6 @@ body {
 
 .menu-item h2 {
   margin: 0;
-  font-size: medium;
   color: #999;
   font-weight: 100;
 }
@@ -271,7 +292,6 @@ body {
 
 .sub-menu-item h2 {
   margin: 0;
-  font-size: medium;
   color: #999;
   font-weight: 100;
 }
