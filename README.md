@@ -1,69 +1,41 @@
 # Website Architecture
 ```
 .
+├───README.md
+├───LICENSE
+├───index.html
+├───.gitignore
 ├───.github
 │   ├───copilot
 │   │   ├───AGENTS.md
 │   │   └───CONFIG_STYLE.md
 │   └───workflows
-│       └───static.yml
-├───.gitignore
 ├───documentation
 │   ├───balsamiq_markup.jpeg
-│   └───progress-updates
-│       ├───11_14_26.jpeg
-│       ├───11_22_26.jpeg
-│       └───11_25_26.jpeg
-├───index.html
-├───LICENSE
+│   └───progress-updates/
 ├───pages
 │   └───settings.html
-├───README.md
 ├───resources
 │   ├───css
 │   │   ├───index.css
 │   │   └───settings.css
 │   └───images
-│       ├───bgs
-│       │   ├───b&w_bg_1.jpg
-│       │   ├───b&w_bg_2.jpg
-│       │   ├───b&w_bg_3.jpg
-│       │   └───b&w_bg_4.jpg
-│       ├───explorer
-│       │   ├───arrow.png
-│       │   ├───cpp.svg
-│       │   ├───js.svg
-│       │   ├───json.svg
-│       │   ├───php.svg
-│       │   ├───python.svg
-│       │   ├───readme.png
-│       │   ├───text.svg
-│       │   └───xml.svg
-│       ├───featured-previews
-│       │   ├───eagle_testimony.jpg
-│       │   └───linkedin_hackathon.jpeg
 │       ├───favicon.png
-│       ├───sidebar-icons
-│       │   ├───codeforces_logo.png
-│       │   ├───home.png
-│       │   ├───instagram_logo.png
-│       │   ├───leetcode_logo.png
-│       │   ├───linkedin_logo.png
-│       │   ├───settings.png
-│       │   └───youtube_logo.png
-│       └───terminal
-│           └───paulshell.png
+│       ├───bgs/
+│       ├───explorer/
+│       ├───featured-previews/
+│       ├───sidebar-icons/
+│       └───terminal/
 └───src
     ├───explorer-code-files
-    │   ├───about.md
-    │   ├───contact.py
     │   ├───extra-code-files
     │   │   ├───blog.md
     │   │   ├───feed.xml
     │   │   ├───hobbies.json
     │   │   └───weather.php
+    │   ├───about.md
+    │   ├───contact.py
     │   ├───projects.js
-    │   ├───README.md
     │   └───resume.cpp
     ├───explorer-output-files
     │   └───extra-output-files
