@@ -148,6 +148,15 @@ body {
   touch-action: none;
 }
 
+.explorer.is-collapsed {
+  width: 8px;
+  padding: 10px 0;
+}
+
+.explorer.is-collapsed > :not(.explorer-resize-handle) {
+  visibility: hidden;
+}
+
 .explorer h1 {
   margin-top: 0%;
   font-size: clamp(10px, 12cqi, 18px);
@@ -328,7 +337,13 @@ body {
   .menu-files,
   .menu-arrow,
   .sub-menu-files,
-  .sub-menu-arrow
+  .sub-menu-arrow,
+  .explorer-resize-handle,
+  .explorer-resize-handle::before,
+  .terminal-resize-handle,
+  .terminal-resize-handle::before,
+  .featured-resize-handle,
+  .featured-resize-handle::before
   {
     transition: none;
   }
@@ -401,6 +416,15 @@ body {
   padding: 10px;
   font-family: monospace, "Courier New", monospace;
   resize: none;
+}
+
+.terminal.is-collapsed {
+  height: 20px;
+  padding: 0 10px;
+}
+
+.terminal.is-collapsed > :not(.terminal-resize-handle) {
+  visibility: hidden;
 }
 
 .text-banner {
@@ -477,7 +501,7 @@ body {
   color: white;
   border: 2px solid #333;
   margin-top: 10px;
-  padding: 10px;
+  padding: 10px 10px 10px 16px;
   z-index: 0;
   overflow-y: scroll;
   scrollbar-color: #333 #111;
@@ -495,6 +519,47 @@ body {
   cursor: ew-resize;
   touch-action: none;
   z-index: 1;
+}
+
+.explorer-resize-handle,
+.terminal-resize-handle,
+.featured-resize-handle {
+  background-color: transparent;
+  transition: background-color 120ms ease;
+}
+
+
+.explorer-resize-handle::before,
+.terminal-resize-handle::before,
+.featured-resize-handle::before {
+  position: absolute;
+  background-color: transparent;
+  content: "";
+  transition: background-color 120ms ease;
+}
+
+.explorer-resize-handle::before {
+  inset: 4px;
+  border-radius: 5px;
+}
+
+.terminal-resize-handle::before {
+  inset: 0 0 8px;
+  border-radius: 5px;
+}
+
+.featured-resize-handle::before {
+  inset: 4px;
+  border-radius: 5px;
+}
+
+.explorer-resize-handle:hover::before,
+.explorer-resize-handle:active::before,
+.terminal-resize-handle:hover::before,
+.terminal-resize-handle:active::before,
+.featured-resize-handle:hover::before,
+.featured-resize-handle:active::before {
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 .featured h1 {

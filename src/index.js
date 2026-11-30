@@ -1,7 +1,7 @@
 /*
     index.js provides functionality to the left container of the homepage
     as well as the main display of the homepage. This includes the reload 
-    button, menu toggling in the explorer tab, resizing divs through dragging, 
+    button, menu toggling in the explorer tab, resizing/collapse divs through dragging, 
     and displaying code to the main content area dynamically.
 */ 
 
@@ -72,9 +72,11 @@ const explorer = document.querySelector(".explorer");
 const explorerHandle = document.querySelector(".explorer-resize-handle");
 let explorerStartX;
 let explorerStartWidth;
+let explorerStartedCollapsed;
 
 explorerHandle.addEventListener('pointerdown', (event) => {
   explorerStartX = event.clientX;
+  explorerStartedCollapsed = explorer.classList.contains("is-collapsed");
 
   const style = getComputedStyle(explorer);
   const extraWidth = 
@@ -83,14 +85,24 @@ explorerHandle.addEventListener('pointerdown', (event) => {
     parseFloat(style.borderLeftWidth) +
     parseFloat(style.borderRightWidth);
 
-  explorerStartWidth = explorer.getBoundingClientRect().width - extraWidth;
+  explorerStartWidth = explorerStartedCollapsed ? 80 : explorer.getBoundingClientRect().width - extraWidth;
   explorerHandle.setPointerCapture(event.pointerId);
 });
 
 explorerHandle.addEventListener("pointermove", (event) => {
   if(!explorerHandle.hasPointerCapture(event.pointerId)) return;
-  const newWidth = explorerStartWidth + event.clientX - explorerStartX;
-  explorer.style.width = `${Math.max(80, newWidth)}px`;
+  const widthChange = event.clientX - explorerStartX;
+  const newWidth = explorerStartWidth + widthChange;
+
+  if(explorerStartedCollapsed && widthChange <= 0) return;
+  if(!explorerStartedCollapsed && newWidth <= 80) {
+    explorer.classList.add("is-collapsed");
+    explorer.style.removeProperty("width");
+    return;
+  }
+
+  explorer.classList.remove("is-collapsed");
+  explorer.style.width = `${newWidth}px`;
 });
 
 // .featured horizontal div resizing -------------------------------------------------------------|
@@ -116,17 +128,29 @@ const terminal = document.querySelector(".terminal");
 const terminalHandle = document.querySelector(".terminal-resize-handle");
 let terminalStartY;
 let terminalStartHeight;
+let terminalStartedCollapsed;
 
 terminalHandle.addEventListener('pointerdown', (event) => {
   terminalStartY = event.clientY;
-  terminalStartHeight = terminal.getBoundingClientRect().height;
+  terminalStartedCollapsed = terminal.classList.contains("is-collapsed");
+  terminalStartHeight = terminalStartedCollapsed ? 80 : terminal.getBoundingClientRect().height;
   terminalHandle.setPointerCapture(event.pointerId);
 });
 
 terminalHandle.addEventListener("pointermove", (event) => {
   if(!terminalHandle.hasPointerCapture(event.pointerId)) return;
-  const newHeight = terminalStartHeight - (event.clientY - terminalStartY);
-  terminal.style.height = `${Math.max(80, newHeight)}px`;
+  const heightChange = terminalStartY - event.clientY;
+  const newHeight = terminalStartHeight + heightChange;
+
+  if(terminalStartedCollapsed && heightChange <= 0) return;
+  if(!terminalStartedCollapsed && newHeight <= 80) {
+    terminal.classList.add("is-collapsed");
+    terminal.style.removeProperty("height");
+    return;
+  }
+
+  terminal.classList.remove("is-collapsed");
+  terminal.style.height = `${newHeight}px`;
 });
 
 // open about.md automatically upon page load ----------------------------------------------------|
