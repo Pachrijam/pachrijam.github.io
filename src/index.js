@@ -1,8 +1,9 @@
 /*
-  index.js provides functionality to the left container of the homepage
-  as well as the main display of the homepage. This includes the reload 
-  button, menu toggling in the explorer tab, resizing/collapse divs through dragging, 
-  and displaying code to the main content area dynamically.
+  index.js provides functionality to the left container of the homepage,
+  loading of the page, as well as the main display of the homepage. 
+  This includes the reload button, menu toggling in the explorer tab, 
+  resizing/collapse divs through dragging, and displaying code to the
+  main content area dynamically.
 */ 
 
 // reload button -------------------------------------------------------------------------------|
