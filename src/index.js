@@ -31,15 +31,40 @@ subMenuToggle.addEventListener("click", function() {
   subMenuFiles.inert = isExpanded;
 });
 
-// click handler for code display --------------------------------------------------------------|
+// main display preview state ------------------------------------------------------------------|
 const fileContent = document.getElementById("fileContent");
 const markdownRunButton = document.getElementById("markdownRunButton");
 const markdownRunLabel = document.getElementById("markdownRunLabel");
 const markdownPreview = document.getElementById("markdownPreview");
 const codePre = document.getElementById("codePre");
 let currentMarkdown = "";
+let currentPreviewMarkdown = "";
 let currentFilePath = "";
 let isMarkdownPreview = false;
+
+// preview output file mapping ---------------------------------------------------------------|
+const previewOutputFiles = {
+  "./src/explorer-code-files/extra-code-files/hobbies.json":
+    "./src/explorer-output-files/extra-output-files/hobbies.md"
+};
+
+// load source or generated preview content -----------------------------------------------------|
+async function loadPreviewMarkdown(filePath, sourceText) {
+  if (filePath.endsWith(".md")) {
+    return sourceText;
+  }
+
+  const outputPath = previewOutputFiles[filePath];
+  if (!outputPath) {
+    return "";
+  }
+
+  const response = await fetch(outputPath);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${outputPath}`);
+  }
+  return response.text();
+}
 
 // display resume.pdf to the main container ----------------------------------------------------|
 async function renderResumePdf() {
@@ -83,13 +108,13 @@ function showMarkdownPreview() {
     renderResumePdf();
   } else {
     markdownPreview.classList.remove("resume-preview");
-    if (!currentMarkdown) {
+    if (!currentPreviewMarkdown) {
       return;
     }
 
     const renderedHtml = window.marked
-      ? window.marked.parse(currentMarkdown)
-      : currentMarkdown.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      ? window.marked.parse(currentPreviewMarkdown)
+      : currentPreviewMarkdown.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     markdownPreview.innerHTML = window.DOMPurify
       ? window.DOMPurify.sanitize(renderedHtml)
       : renderedHtml;
@@ -107,6 +132,7 @@ function showMarkdownPreview() {
   isMarkdownPreview = true;
 }
 
+// return to source code view ------------------------------------------------------------------|
 function showMarkdownCode() {
   markdownPreview.hidden = true;
   markdownPreview.classList.remove("resume-preview");
@@ -116,10 +142,12 @@ function showMarkdownCode() {
   isMarkdownPreview = false;
 }
 
+// Run button click handler --------------------------------------------------------------------|
 markdownRunButton.addEventListener("click", () => {
   showMarkdownPreview();
 });
 
+// explorer file click handler -----------------------------------------------------------------|
 document.querySelectorAll(".file-item").forEach((button) => {
   button.addEventListener("click", async () => {
     try {
@@ -128,12 +156,11 @@ document.querySelectorAll(".file-item").forEach((button) => {
         throw new Error(`Failed to load ${button.dataset.file}`);
       }
 
-      // code styling
-
       currentFilePath = button.dataset.file;
       currentMarkdown = await response.text();
       fileContent.textContent = currentMarkdown;
       const extension = button.dataset.file.split(".").pop().toLowerCase();
+      currentPreviewMarkdown = await loadPreviewMarkdown(button.dataset.file, currentMarkdown);
       const languages = {
         cpp: "cpp",
         py: "python",
@@ -150,9 +177,10 @@ document.querySelectorAll(".file-item").forEach((button) => {
       codePre.hidden = false;
       fileContent.hidden = false;
       markdownRunButton.hidden =
-        extension !== "md" && currentFilePath !== "./src/explorer-code-files/resume.cpp";
+        extension !== "md" && currentFilePath !== "./src/explorer-code-files/resume.cpp" && !previewOutputFiles[currentFilePath];
       markdownRunLabel.textContent = "Run";
 
+      // code styling
       fileContent.removeAttribute("data-highlighted");
       fileContent.className = `language-${languages[extension] || "plaintext"}`;
 
@@ -161,6 +189,7 @@ document.querySelectorAll(".file-item").forEach((button) => {
       }
     } catch (error) {
       console.error(error);
+      // file load error
       fileContent.textContent = "Could not load file. Check the path.";
     }
   });
