@@ -45,7 +45,9 @@ let isMarkdownPreview = false;
 // preview output file mapping ---------------------------------------------------------------|
 const previewOutputFiles = {
   "./src/explorer-code-files/extra-code-files/hobbies.json":
-    "./src/explorer-output-files/extra-output-files/hobbies.md"
+    "./src/explorer-output-files/extra-output-files/hobbies.md",
+  "./src/explorer-code-files/projects.php":
+    "./src/explorer-output-files/projects.md"
 };
 
 // load source or generated preview content -----------------------------------------------------|
