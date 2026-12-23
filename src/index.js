@@ -38,24 +38,67 @@ const markdownRunLabel = document.getElementById("markdownRunLabel");
 const markdownPreview = document.getElementById("markdownPreview");
 const codePre = document.getElementById("codePre");
 let currentMarkdown = "";
+let currentFilePath = "";
 let isMarkdownPreview = false;
 
-function showMarkdownPreview() {
-  if (!currentMarkdown) {
+// display resume.pdf to the main container ----------------------------------------------------|
+async function renderResumePdf() {
+  const pages = markdownPreview.querySelector(".resume-pages");
+  if (!pages) {
     return;
   }
 
-  const renderedHtml = window.marked
-    ? window.marked.parse(currentMarkdown)
-    : currentMarkdown.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  markdownPreview.innerHTML = window.DOMPurify
-    ? window.DOMPurify.sanitize(renderedHtml)
-    : renderedHtml;
+  try {
+    const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
 
-  markdownPreview.querySelectorAll("pre code").forEach((block) => {
-    block.removeAttribute("data-highlighted");
-    hljs.highlightElement(block);
-  });
+    const pdf = await pdfjs.getDocument("./src/explorer-output-files/resume.pdf").promise;
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 1.5 });
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      pages.appendChild(canvas);
+
+      await page.render({
+        canvasContext: context,
+        viewport
+      }).promise;
+    }
+  } catch (error) {
+    console.error(error);
+    pages.textContent = "Could not load resume PDF.";
+  }
+}
+
+// display markdown to the main container ------------------------------------------------------|
+function showMarkdownPreview() {
+  if (currentFilePath === "./src/explorer-code-files/resume.cpp") {
+    markdownPreview.classList.add("resume-preview");
+    markdownPreview.innerHTML =
+      '<div class="resume-pages" aria-label="Resume PDF"></div>';
+    renderResumePdf();
+  } else {
+    markdownPreview.classList.remove("resume-preview");
+    if (!currentMarkdown) {
+      return;
+    }
+
+    const renderedHtml = window.marked
+      ? window.marked.parse(currentMarkdown)
+      : currentMarkdown.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    markdownPreview.innerHTML = window.DOMPurify
+      ? window.DOMPurify.sanitize(renderedHtml)
+      : renderedHtml;
+
+    markdownPreview.querySelectorAll("pre code").forEach((block) => {
+      block.removeAttribute("data-highlighted");
+      hljs.highlightElement(block);
+    });
+  }
 
   codePre.hidden = true;
   fileContent.hidden = true;
@@ -66,6 +109,7 @@ function showMarkdownPreview() {
 
 function showMarkdownCode() {
   markdownPreview.hidden = true;
+  markdownPreview.classList.remove("resume-preview");
   codePre.hidden = false;
   fileContent.hidden = false;
   markdownRunLabel.textContent = "Run";
@@ -86,6 +130,7 @@ document.querySelectorAll(".file-item").forEach((button) => {
 
       // code styling
 
+      currentFilePath = button.dataset.file;
       currentMarkdown = await response.text();
       fileContent.textContent = currentMarkdown;
       const extension = button.dataset.file.split(".").pop().toLowerCase();
@@ -101,9 +146,11 @@ document.querySelectorAll(".file-item").forEach((button) => {
 
       isMarkdownPreview = false;
       markdownPreview.hidden = true;
+      markdownPreview.classList.remove("resume-preview");
       codePre.hidden = false;
       fileContent.hidden = false;
-      markdownRunButton.hidden = extension !== "md";
+      markdownRunButton.hidden =
+        extension !== "md" && currentFilePath !== "./src/explorer-code-files/resume.cpp";
       markdownRunLabel.textContent = "Run";
 
       fileContent.removeAttribute("data-highlighted");

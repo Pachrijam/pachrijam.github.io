@@ -503,6 +503,30 @@ body {
   opacity: 90%;
 }
 
+.resume-preview {
+  width: 100%;
+  min-height: 100%;
+  padding: 4px 13px 13px;
+  background: transparent;
+  overflow: visible;
+}
+
+.resume-pages {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.resume-pages canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
 .terminal {
   position: relative;
   box-sizing: border-box;
