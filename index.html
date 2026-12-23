@@ -107,7 +107,12 @@
       </div>
       <div class="center-container">
         <div class="main-display" id="codeContainer">
-          <pre><code id="fileContent">Select a file...</code></pre>
+          <button id="markdownRunButton" class="markdown-run-button" type="button" hidden>
+            <span class="run-icon" aria-hidden="true"></span>
+            <span id="markdownRunLabel">Run</span>
+          </button>
+          <pre id="codePre"><code id="fileContent">Select a file...</code></pre>
+          <div id="markdownPreview" class="markdown-preview" hidden></div>
         </div>
         <div class="terminal">
           <div class="terminal-resize-handle" aria-hidden="true"></div>
@@ -147,6 +152,8 @@
       </div>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script src="./src/index.js"></script>
     <script src="./src/explorer-code-files/extra-code-files/weather.js"></script>
     <script src="./src/terminal.js"></script>
