@@ -33,6 +33,49 @@ subMenuToggle.addEventListener("click", function() {
 
 // click handler for code display --------------------------------------------------------------|
 const fileContent = document.getElementById("fileContent");
+const markdownRunButton = document.getElementById("markdownRunButton");
+const markdownRunLabel = document.getElementById("markdownRunLabel");
+const markdownPreview = document.getElementById("markdownPreview");
+const codePre = document.getElementById("codePre");
+let currentMarkdown = "";
+let isMarkdownPreview = false;
+
+function showMarkdownPreview() {
+  if (!currentMarkdown) {
+    return;
+  }
+
+  const renderedHtml = window.marked
+    ? window.marked.parse(currentMarkdown)
+    : currentMarkdown.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  markdownPreview.innerHTML = window.DOMPurify
+    ? window.DOMPurify.sanitize(renderedHtml)
+    : renderedHtml;
+
+  markdownPreview.querySelectorAll("pre code").forEach((block) => {
+    block.removeAttribute("data-highlighted");
+    hljs.highlightElement(block);
+  });
+
+  codePre.hidden = true;
+  fileContent.hidden = true;
+  markdownPreview.hidden = false;
+  markdownRunButton.hidden = true;
+  isMarkdownPreview = true;
+}
+
+function showMarkdownCode() {
+  markdownPreview.hidden = true;
+  codePre.hidden = false;
+  fileContent.hidden = false;
+  markdownRunLabel.textContent = "Run";
+  isMarkdownPreview = false;
+}
+
+markdownRunButton.addEventListener("click", () => {
+  showMarkdownPreview();
+});
+
 document.querySelectorAll(".file-item").forEach((button) => {
   button.addEventListener("click", async () => {
     try {
@@ -43,7 +86,8 @@ document.querySelectorAll(".file-item").forEach((button) => {
 
       // code styling
 
-      fileContent.textContent = await response.text();
+      currentMarkdown = await response.text();
+      fileContent.textContent = currentMarkdown;
       const extension = button.dataset.file.split(".").pop().toLowerCase();
       const languages = {
         cpp: "cpp",
@@ -54,6 +98,13 @@ document.querySelectorAll(".file-item").forEach((button) => {
         php: "php",
         md: "markdown"
       };
+
+      isMarkdownPreview = false;
+      markdownPreview.hidden = true;
+      codePre.hidden = false;
+      fileContent.hidden = false;
+      markdownRunButton.hidden = extension !== "md";
+      markdownRunLabel.textContent = "Run";
 
       fileContent.removeAttribute("data-highlighted");
       fileContent.className = `language-${languages[extension] || "plaintext"}`;
