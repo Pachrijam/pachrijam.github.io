@@ -30,14 +30,14 @@ const fileCommands = {
 
 // help ----------------------------------------------------------------------------|
 const helpText = [
-  "whoami",
-  "pwd",
-  "run <file>",
-  "cd <file>",
-  "about",
-  "help",
-  "echo <text>",
-  "clear"
+  "whoami \t\t - who are you?",
+  "pwd \t\t - print working directory",
+  "run <file> \t - run explorer files",
+  "cd <file> \t - navigate explorer files",
+  "about \t\t - who am I?",
+  "help \t\t - print list of commands",
+  "echo <text> \t - print to the terminal",
+  "clear \t\t - clear the terminal"
 ].join("\n");
 
 function addTerminalLine(text = "") {
@@ -108,7 +108,7 @@ function openFile(fileName, renderMarkdown = false) {
 
 // about ---------------------------------------------------------------------------|
 function printAboutBlurb() {
-  addTerminalLine("Paul Allen is a CSE and ITWS student at RPI who builds practical software and hardware projects.");
+  addTerminalLine("Hi! My name is Paul Allen\n\nI am student at Rensselear Polytechnic Institute studying\nInformation Technology & Web Science and Computer Engineering");
 }
 
 // insertion point -----------------------------------------------------------------|
