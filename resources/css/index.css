@@ -531,6 +531,8 @@ body {
 .terminal {
   position: relative;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
   width: auto;
   height: auto;
@@ -558,6 +560,7 @@ body {
 
 .text-banner {
   display: flex;
+  flex-shrink: 0;
   gap: 8px;
   max-height: 4vh;
 }
@@ -607,6 +610,62 @@ body {
   font-weight: 20;
   opacity: 30%;
   margin-left: auto;
+}
+
+.terminal-output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 8px;
+  scrollbar-color: #333 #222;
+}
+
+.terminal-output div {
+  margin: 3px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-output #terminalPrompt {
+  display: flex;
+  margin: 6px 0 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.terminal-prompt {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0;
+  min-height: 18px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.terminal-user {
+  color: yellow;
+}
+
+.terminal-host {
+  color: #1e90ff;
+}
+
+.terminal-command-prompt {
+  color: white;
+}
+
+.terminal-input {
+  flex: none;
+  width: 240px;
+  min-width: 20px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  caret-color: white;
 }
 
 .terminal-resize-handle {

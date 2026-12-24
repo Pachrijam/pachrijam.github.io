@@ -122,7 +122,12 @@
             <h3>paulshell</h3>
             <img src="./resources/images/terminal/paulshell.png" alt="">
           </div>
-          <p><span style="color: yellow;">visitor</span>@<span style="color: #1E90FF;">pachrijam.github.io</span>:~$</p>
+          <div id="terminalOutput" class="terminal-output" aria-live="polite">
+            <div id="terminalPrompt" class="terminal-prompt">
+              <span class="terminal-user">visitor</span>@<span class="terminal-host">pachrijam.github.io</span>:<span id="terminalPromptLocation"><span id="terminalPath">~</span>$</span>&nbsp;
+              <input id="terminalInput" class="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command">
+            </div>
+          </div>
         </div>
       </div>
       <div class="right-side-container">
