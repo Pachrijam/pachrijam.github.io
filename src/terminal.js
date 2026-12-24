@@ -5,18 +5,6 @@
   clear, and primary prompt string behavior.
 */
 
-// whoami --------------------------------------------------------------------------|
-// clear ---------------------------------------------------------------------------|
-// run -----------------------------------------------------------------------------|
-// primary prompt string -----------------------------------------------------------|
-// collapse ------------------------------------------------------------------------|
-// help ----------------------------------------------------------------------------|
-// echo ----------------------------------------------------------------------------|
-// insertion point -----------------------------------------------------------------|
-// pwd -----------------------------------------------------------------------------|
-// cd ------------------------------------------------------------------------------|
-// up/down arrow keys --------------------------------------------------------------|
-
 // primary prompt string -----------------------------------------------------------|
 const terminalPanel = document.querySelector(".terminal");
 const terminalOutput = document.getElementById("terminalOutput");
@@ -43,13 +31,13 @@ const fileCommands = {
 // help ----------------------------------------------------------------------------|
 const helpText = [
   "whoami",
-  "clear",
+  "pwd",
   "run <file>",
-  "collapse",
+  "cd <file>",
+  "about",
   "help",
   "echo <text>",
-  "pwd",
-  "cd [~|portfolio|src|extra]"
+  "clear"
 ].join("\n");
 
 function addTerminalLine(text = "") {
@@ -82,7 +70,7 @@ function addCommandLine(command) {
 }
 
 // run -----------------------------------------------------------------------------|
-function runFile(fileName) {
+function openFile(fileName, renderMarkdown = false) {
   const normalizedName = fileName
     .replace(/^\.\/|^src\/explorer-code-files\/|^extra-code-files\//, "")
     .replace(/\.(md|cpp|py|php|js|xml|json)$/i, "")
@@ -90,50 +78,39 @@ function runFile(fileName) {
   const filePath = fileCommands[normalizedName];
 
   if (!filePath) {
-    addTerminalLine(`run: file not found: ${fileName}`);
+    addTerminalLine(`file not found: ${fileName}`);
     return;
   }
 
   const fileButton = document.querySelector(`.file-item[data-file="${filePath}"]`);
   if (!fileButton) {
-    addTerminalLine(`run: could not open: ${fileName}`);
+    addTerminalLine(`could not open: ${fileName}`);
     return;
   }
 
   fileButton.click();
   addTerminalLine(`Opened ${filePath}`);
-}
 
-// collapse ------------------------------------------------------------------------|
-function collapseTerminal() {
-  terminalPanel.classList.toggle("is-collapsed");
-}
-
-// cd ------------------------------------------------------------------------------|
-function changeDirectory(directory) {
-  if (!directory || directory === "~" || directory === "/") {
-    terminalDirectory = "~";
-  } else if (directory === "portfolio" || directory === "./") {
-    terminalDirectory = "~/portfolio";
-  } else if (directory === "src") {
-    terminalDirectory = "~/portfolio/src";
-  } else if (directory === "extra" || directory === "extra-code-files") {
-    terminalDirectory = "~/portfolio/src/explorer-code-files/extra-code-files";
-  } else if (directory === "..") {
-    if (terminalDirectory === "~/portfolio/src/explorer-code-files/extra-code-files") {
-      terminalDirectory = "~/portfolio/src";
-    } else if (terminalDirectory !== "~") {
-      terminalDirectory = "~/portfolio";
-    }
-  } else {
-    addTerminalLine(`cd: no such directory: ${directory}`);
-    return;
+  if (renderMarkdown) {
+    const runButton = document.getElementById("markdownRunButton");
+    let attempts = 0;
+    const waitForRunButton = () => {
+      attempts += 1;
+      if (runButton && !runButton.hidden) {
+        runButton.click();
+      } else if (attempts < 20) {
+        window.setTimeout(waitForRunButton, 25);
+      }
+    };
+    window.setTimeout(waitForRunButton, 25);
   }
-
-  terminalPath.textContent = terminalDirectory;
 }
 
-// echo ----------------------------------------------------------------------------|
+// about ---------------------------------------------------------------------------|
+function printAboutBlurb() {
+  addTerminalLine("Paul Allen is a CSE and ITWS student at RPI who builds practical software and hardware projects.");
+}
+
 // insertion point -----------------------------------------------------------------|
 function executeTerminalCommand() {
   const command = terminalInput.value.trim();
@@ -158,16 +135,16 @@ function executeTerminalCommand() {
     terminalOutput.appendChild(terminalPrompt);
   // run -----------------------------------------------------------------------------|
   } else if (action === "run") {
-    runFile(argument);
+    openFile(argument, true);
   // pwd -----------------------------------------------------------------------------|
   } else if (action === "pwd") {
     addTerminalLine(terminalDirectory.replace("~", "/home/visitor"));
   // cd ------------------------------------------------------------------------------|
   } else if (action === "cd") {
-    changeDirectory(argument);
-  // collapse ------------------------------------------------------------------------|
-  } else if (action === "collapse") {
-    collapseTerminal();
+    openFile(argument);
+  // about ---------------------------------------------------------------------------|
+  } else if (action === "about") {
+    printAboutBlurb();
   // help ----------------------------------------------------------------------------|
   } else if (action === "help") {
     addTerminalLine(helpText);
