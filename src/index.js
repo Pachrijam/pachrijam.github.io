@@ -46,6 +46,8 @@ let isMarkdownPreview = false;
 const previewOutputFiles = {
   "./src/explorer-code-files/extra-code-files/hobbies.json":
     "./src/explorer-output-files/extra-output-files/hobbies.md",
+  "./src/explorer-code-files/extra-code-files/weather.js":
+    "./src/explorer-output-files/extra-output-files/weather.html",
   "./src/explorer-code-files/projects.php":
     "./src/explorer-output-files/projects.md"
 };
@@ -64,6 +66,10 @@ async function loadPreviewMarkdown(filePath, sourceText) {
   const response = await fetch(outputPath);
   if (!response.ok) {
     throw new Error(`Failed to load ${outputPath}`);
+  }
+  if (outputPath.endsWith(".html")) {
+    await response.text();
+    return outputPath;
   }
   return response.text();
 }
@@ -103,6 +109,8 @@ async function renderResumePdf() {
 
 // display markdown to the main container ------------------------------------------------------|
 function showMarkdownPreview() {
+  markdownPreview.style.removeProperty("height");
+  markdownPreview.style.removeProperty("overflow");
   if (currentFilePath === "./src/explorer-code-files/resume.cpp") {
     markdownPreview.classList.add("resume-preview");
     markdownPreview.innerHTML =
@@ -110,6 +118,19 @@ function showMarkdownPreview() {
     renderResumePdf();
   } else {
     markdownPreview.classList.remove("resume-preview");
+    const outputPath = previewOutputFiles[currentFilePath];
+    if (outputPath && outputPath.endsWith(".html")) {
+      markdownPreview.style.height = "100%";
+      markdownPreview.style.overflow = "hidden";
+      markdownPreview.innerHTML =
+        `<iframe title="Weather preview" src="${outputPath}" style="width:100%;height:100%;min-height:0;border:0;background:transparent;"></iframe>`;
+      codePre.hidden = true;
+      fileContent.hidden = true;
+      markdownPreview.hidden = false;
+      markdownRunButton.hidden = true;
+      isMarkdownPreview = true;
+      return;
+    }
     if (!currentPreviewMarkdown) {
       return;
     }
@@ -138,6 +159,8 @@ function showMarkdownPreview() {
 function showMarkdownCode() {
   markdownPreview.hidden = true;
   markdownPreview.classList.remove("resume-preview");
+  markdownPreview.style.removeProperty("height");
+  markdownPreview.style.removeProperty("overflow");
   codePre.hidden = false;
   fileContent.hidden = false;
   markdownRunLabel.textContent = "Run";
@@ -176,6 +199,8 @@ document.querySelectorAll(".file-item").forEach((button) => {
       isMarkdownPreview = false;
       markdownPreview.hidden = true;
       markdownPreview.classList.remove("resume-preview");
+      markdownPreview.style.removeProperty("height");
+      markdownPreview.style.removeProperty("overflow");
       codePre.hidden = false;
       fileContent.hidden = false;
       markdownRunButton.hidden =
