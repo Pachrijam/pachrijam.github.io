@@ -120,10 +120,42 @@ function showMarkdownPreview() {
     markdownPreview.classList.remove("resume-preview");
     const outputPath = previewOutputFiles[currentFilePath];
     if (outputPath && outputPath.endsWith(".html")) {
-      markdownPreview.style.height = "100%";
-      markdownPreview.style.overflow = "hidden";
       markdownPreview.innerHTML =
-        `<iframe title="Weather preview" src="${outputPath}" style="width:100%;height:100%;min-height:0;border:0;background:transparent;"></iframe>`;
+        `<iframe class="weather-preview-frame" title="Weather preview" src="${outputPath}"></iframe>`;
+      const weatherFrame = markdownPreview.querySelector(".weather-preview-frame");
+      const resizeWeatherFrame = () => {
+        try {
+          const weatherDocument = weatherFrame.contentDocument;
+          if (!weatherDocument) {
+            return;
+          }
+          const contentHeight = Math.max(
+            weatherDocument.documentElement.scrollHeight,
+            weatherDocument.body ? weatherDocument.body.scrollHeight : 0
+          );
+          weatherFrame.style.height = `${Math.max(contentHeight, 560)}px`;
+        } catch (error) {
+          console.error(error);
+        }
+      };
+      weatherFrame.addEventListener("load", () => {
+        resizeWeatherFrame();
+        try {
+          const weatherDocument = weatherFrame.contentDocument;
+          if (!weatherDocument) {
+            return;
+          }
+          const observer = new MutationObserver(resizeWeatherFrame);
+          observer.observe(weatherDocument.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true
+          });
+        } catch (error) {
+          console.error(error);
+        }
+      });
+      window.addEventListener("resize", resizeWeatherFrame);
       codePre.hidden = true;
       fileContent.hidden = true;
       markdownPreview.hidden = false;
