@@ -46,6 +46,10 @@ let isMarkdownPreview = false;
 const previewOutputFiles = {
   "./src/explorer-code-files/extra-code-files/hobbies.json":
     "./src/explorer-output-files/extra-output-files/hobbies.md",
+  "./src/explorer-code-files/extra-code-files/weather.js":
+    "./src/explorer-output-files/extra-output-files/weather.html",
+  "./src/explorer-code-files/contact.py":
+    "./src/explorer-output-files/contact.html",
   "./src/explorer-code-files/projects.php":
     "./src/explorer-output-files/projects.md"
 };
@@ -64,6 +68,10 @@ async function loadPreviewMarkdown(filePath, sourceText) {
   const response = await fetch(outputPath);
   if (!response.ok) {
     throw new Error(`Failed to load ${outputPath}`);
+  }
+  if (outputPath.endsWith(".html")) {
+    await response.text();
+    return outputPath;
   }
   return response.text();
 }
@@ -103,6 +111,8 @@ async function renderResumePdf() {
 
 // display markdown to the main container ------------------------------------------------------|
 function showMarkdownPreview() {
+  markdownPreview.style.removeProperty("height");
+  markdownPreview.style.removeProperty("overflow");
   if (currentFilePath === "./src/explorer-code-files/resume.cpp") {
     markdownPreview.classList.add("resume-preview");
     markdownPreview.innerHTML =
@@ -110,6 +120,54 @@ function showMarkdownPreview() {
     renderResumePdf();
   } else {
     markdownPreview.classList.remove("resume-preview");
+    const outputPath = previewOutputFiles[currentFilePath];
+    if (outputPath && outputPath.endsWith(".html")) {
+      const previewTitle = outputPath.includes("weather.html")
+        ? "Weather preview"
+        : "Contact preview";
+      markdownPreview.innerHTML =
+        `<iframe class="output-preview-frame" title="${previewTitle}" src="${outputPath}"></iframe>`;
+      const outputFrame = markdownPreview.querySelector(".output-preview-frame");
+      const resizeOutputFrame = () => {
+        try {
+          const outputDocument = outputFrame.contentDocument;
+          if (!outputDocument) {
+            return;
+          }
+          const contentHeight = Math.max(
+            outputDocument.documentElement.scrollHeight,
+            outputDocument.body ? outputDocument.body.scrollHeight : 0
+          );
+          outputFrame.style.height = `${Math.max(contentHeight, 560)}px`;
+        } catch (error) {
+          console.error(error);
+        }
+      };
+      outputFrame.addEventListener("load", () => {
+        resizeOutputFrame();
+        try {
+          const outputDocument = outputFrame.contentDocument;
+          if (!outputDocument) {
+            return;
+          }
+          const observer = new MutationObserver(resizeOutputFrame);
+          observer.observe(outputDocument.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true
+          });
+        } catch (error) {
+          console.error(error);
+        }
+      });
+      window.addEventListener("resize", resizeOutputFrame);
+      codePre.hidden = true;
+      fileContent.hidden = true;
+      markdownPreview.hidden = false;
+      markdownRunButton.hidden = true;
+      isMarkdownPreview = true;
+      return;
+    }
     if (!currentPreviewMarkdown) {
       return;
     }
@@ -138,6 +196,8 @@ function showMarkdownPreview() {
 function showMarkdownCode() {
   markdownPreview.hidden = true;
   markdownPreview.classList.remove("resume-preview");
+  markdownPreview.style.removeProperty("height");
+  markdownPreview.style.removeProperty("overflow");
   codePre.hidden = false;
   fileContent.hidden = false;
   markdownRunLabel.textContent = "Run";
@@ -176,6 +236,8 @@ document.querySelectorAll(".file-item").forEach((button) => {
       isMarkdownPreview = false;
       markdownPreview.hidden = true;
       markdownPreview.classList.remove("resume-preview");
+      markdownPreview.style.removeProperty("height");
+      markdownPreview.style.removeProperty("overflow");
       codePre.hidden = false;
       fileContent.hidden = false;
       markdownRunButton.hidden =
