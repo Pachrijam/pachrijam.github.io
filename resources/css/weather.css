@@ -16,7 +16,7 @@ body {
   margin: 0;
   background: transparent;
   color: white;
-  font-family: monospace, "Courier New", monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .weather-page {
@@ -27,9 +27,9 @@ body {
 }
 
 .weather-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 16px;
   margin-bottom: 14px;
   padding: 12px 14px;
@@ -38,7 +38,6 @@ body {
   background: rgba(34, 34, 34, 0.94);
 }
 
-.weather-eyebrow,
 .weather-updated {
   margin: 0;
   color: #aaa;
@@ -48,9 +47,26 @@ body {
 }
 
 .weather-header h1 {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: clamp(24px, 4vw, 36px);
   line-height: 1;
+}
+
+.weather-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.weather-eyebrow {
+  margin: 0;
+}
+
+.weather-updated {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .weather-grid {
@@ -102,11 +118,6 @@ body {
 }
 
 @media (max-width: 760px) {
-  .weather-header {
-    align-items: start;
-    flex-direction: column;
-  }
-
   .weather-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

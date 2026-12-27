@@ -503,7 +503,7 @@ body {
   opacity: 90%;
 }
 
-.weather-preview-frame {
+.output-preview-frame {
   display: block;
   width: 100%;
   height: 560px;

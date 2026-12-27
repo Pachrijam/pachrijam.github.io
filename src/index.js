@@ -48,6 +48,8 @@ const previewOutputFiles = {
     "./src/explorer-output-files/extra-output-files/hobbies.md",
   "./src/explorer-code-files/extra-code-files/weather.js":
     "./src/explorer-output-files/extra-output-files/weather.html",
+  "./src/explorer-code-files/contact.py":
+    "./src/explorer-output-files/contact.html",
   "./src/explorer-code-files/projects.php":
     "./src/explorer-output-files/projects.md"
 };
@@ -120,33 +122,36 @@ function showMarkdownPreview() {
     markdownPreview.classList.remove("resume-preview");
     const outputPath = previewOutputFiles[currentFilePath];
     if (outputPath && outputPath.endsWith(".html")) {
+      const previewTitle = outputPath.includes("weather.html")
+        ? "Weather preview"
+        : "Contact preview";
       markdownPreview.innerHTML =
-        `<iframe class="weather-preview-frame" title="Weather preview" src="${outputPath}"></iframe>`;
-      const weatherFrame = markdownPreview.querySelector(".weather-preview-frame");
-      const resizeWeatherFrame = () => {
+        `<iframe class="output-preview-frame" title="${previewTitle}" src="${outputPath}"></iframe>`;
+      const outputFrame = markdownPreview.querySelector(".output-preview-frame");
+      const resizeOutputFrame = () => {
         try {
-          const weatherDocument = weatherFrame.contentDocument;
-          if (!weatherDocument) {
+          const outputDocument = outputFrame.contentDocument;
+          if (!outputDocument) {
             return;
           }
           const contentHeight = Math.max(
-            weatherDocument.documentElement.scrollHeight,
-            weatherDocument.body ? weatherDocument.body.scrollHeight : 0
+            outputDocument.documentElement.scrollHeight,
+            outputDocument.body ? outputDocument.body.scrollHeight : 0
           );
-          weatherFrame.style.height = `${Math.max(contentHeight, 560)}px`;
+          outputFrame.style.height = `${Math.max(contentHeight, 560)}px`;
         } catch (error) {
           console.error(error);
         }
       };
-      weatherFrame.addEventListener("load", () => {
-        resizeWeatherFrame();
+      outputFrame.addEventListener("load", () => {
+        resizeOutputFrame();
         try {
-          const weatherDocument = weatherFrame.contentDocument;
-          if (!weatherDocument) {
+          const outputDocument = outputFrame.contentDocument;
+          if (!outputDocument) {
             return;
           }
-          const observer = new MutationObserver(resizeWeatherFrame);
-          observer.observe(weatherDocument.documentElement, {
+          const observer = new MutationObserver(resizeOutputFrame);
+          observer.observe(outputDocument.documentElement, {
             childList: true,
             subtree: true,
             attributes: true
@@ -155,7 +160,7 @@ function showMarkdownPreview() {
           console.error(error);
         }
       });
-      window.addEventListener("resize", resizeWeatherFrame);
+      window.addEventListener("resize", resizeOutputFrame);
       codePre.hidden = true;
       fileContent.hidden = true;
       markdownPreview.hidden = false;
