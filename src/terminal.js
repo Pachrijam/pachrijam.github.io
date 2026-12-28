@@ -133,6 +133,7 @@ function executeTerminalCommand() {
   } else if (action === "clear") {
     terminalOutput.replaceChildren();
     terminalOutput.appendChild(terminalPrompt);
+    terminalInput.focus();
   // run -----------------------------------------------------------------------------|
   } else if (action === "run") {
     openFile(argument, true);
