@@ -1049,15 +1049,6 @@ body {
     border: 2px solid #333;
     border-radius: 7px;
     background: #222;
-    transform-origin: center;
-    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
-  }
-
-  .workspace-tabs:hover,
-  .workspace-tabs:focus-within {
-    transform: scale(1.025);
-    filter: brightness(1.08);
-    border-color: #667fff;
   }
 
   .workspace-tab {
@@ -1073,23 +1064,24 @@ body {
     font-size: 12px;
     text-align: center;
     cursor: pointer;
-    transition: border-color 180ms ease, color 180ms ease;
+    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease, background-color 180ms ease;
   }
 
   .workspace-tab[aria-selected="true"] {
-    border-color: #4a4a4a;
-    background: #333;
+    border-color: #667fff;
+    background: rgba(102, 127, 255, 0.14);
     color: #fff;
   }
 
   .workspace-tab:focus-visible {
-    outline: 2px solid #667fff;
+    outline: 2px solid #aaa;
     outline-offset: 2px;
   }
 
-  .workspace-tab:hover {
-    border-color: #667fff;
-    color: #fff;
+  .workspace-tab:hover,
+  .workspace-tab:focus-visible {
+    transform: scale(1.025);
+    filter: brightness(1.08);
   }
 
   .workspace-panel {
@@ -1218,13 +1210,12 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sidebar-scroll-cue,
-  .workspace-tabs,
   .workspace-tab {
     transition: none;
   }
 
-  .workspace-tabs:hover,
-  .workspace-tabs:focus-within {
+  .workspace-tab:hover,
+  .workspace-tab:focus-visible {
     transform: none;
     filter: none;
   }
