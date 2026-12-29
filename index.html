@@ -13,12 +13,10 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pachrijam.github.io/">
     <meta property="og:image" content="https://pachrijam.github.io/resources/images/favicon.png">
-
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Paul Allen | Software Engineer and Web Developer">
     <meta name="twitter:description" content="Paul Allen's portfolio featuring software engineering, web development, and computer systems projects.">
     <meta name="twitter:image" content="https://pachrijam.github.io/resources/images/favicon.png">
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -40,7 +38,6 @@
         ]
       }
     </script>
-
     <link rel="stylesheet" href="./resources/css/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
   </head>
@@ -49,43 +46,47 @@
       <nav class="workspace-tabs" role="tablist" aria-label="Workspace panels">
         <button id="explorer-tab" class="workspace-tab" type="button" role="tab" aria-controls="explorer-panel" aria-selected="false" tabindex="-1">Explorer</button>
         <button id="editor-tab" class="workspace-tab" type="button" role="tab" aria-controls="editor-panel" aria-selected="true" tabindex="0">Editor</button>
-        <button id="terminal-tab" class="workspace-tab" type="button" role="tab" aria-controls="terminal-panel" aria-selected="false" tabindex="-1">Terminal</button>
         <button id="featured-tab" class="workspace-tab" type="button" role="tab" aria-controls="featured-panel" aria-selected="false" tabindex="-1">Featured</button>
+        <button id="terminal-tab" class="workspace-tab" type="button" role="tab" aria-controls="terminal-panel" aria-selected="false" tabindex="-1">Terminal</button>
       </nav>
       <div class="left-side-container">
         <div class="sidebar">
-          <button id="reloadButton">
-            <img src="./resources/images/favicon.png" alt="Reload page">
-          </button>
-          <a href="https://www.linkedin.com/in/itspaulallen/">
-            <img src="./resources/images/sidebar-icons/linkedin_logo.png" alt="LinkedIn">
-          </a>
-          <a href="https://github.com/Pachrijam">
-            <img src="./resources/images/sidebar-icons/github.png" alt="GitHub">
-          </a>
-          <a href="https://www.instagram.com/its.paulallen/">
-            <img src="./resources/images/sidebar-icons/instagram_logo.png" alt="Instagram">
-          </a>
-          <a href="https://leetcode.com/u/Paul_Allen8/">
-            <img src="./resources/images/sidebar-icons/leetcode_logo.png" alt="LeetCode">
-          </a>
-          <a href="https://codeforces.com/profile/Pachrijam">
-            <img src="./resources/images/sidebar-icons/codeforces_logo.png" alt="Codeforces">
-          </a>
-          <a href="https://www.youtube.com/@itspaulallen">
-            <img src="./resources/images/sidebar-icons/youtube_logo.png" alt="YouTube">
-          </a>
-          <a href="https://pachrijam830.itch.io/">
-            <img src="./resources/images/sidebar-icons/itch.png" alt="itch.io">
-          </a>
-          <a href="https://devpost.com/Pachrijam">
-            <img src="./resources/images/sidebar-icons/devpost.png" alt="Devpost">
-          </a>
-          <div class="settings">
-            <a href="./pages/settings.html">
-              <img src="./resources/images/sidebar-icons/settings.png" alt="Settings">
+          <div class="sidebar-scroll-area">
+            <button id="reloadButton">
+              <img src="./resources/images/favicon.png" alt="Reload page">
+            </button>
+            <a href="https://www.linkedin.com/in/itspaulallen/">
+              <img src="./resources/images/sidebar-icons/linkedin_logo.png" alt="LinkedIn">
             </a>
+            <a href="https://github.com/Pachrijam">
+              <img src="./resources/images/sidebar-icons/github.png" alt="GitHub">
+            </a>
+            <a href="https://www.instagram.com/its.paulallen/">
+              <img src="./resources/images/sidebar-icons/instagram_logo.png" alt="Instagram">
+            </a>
+            <a href="https://leetcode.com/u/Paul_Allen8/">
+              <img src="./resources/images/sidebar-icons/leetcode_logo.png" alt="LeetCode">
+            </a>
+            <a href="https://codeforces.com/profile/Pachrijam">
+              <img src="./resources/images/sidebar-icons/codeforces_logo.png" alt="Codeforces">
+            </a>
+            <a href="https://www.youtube.com/@itspaulallen">
+              <img src="./resources/images/sidebar-icons/youtube_logo.png" alt="YouTube">
+            </a>
+            <a href="https://pachrijam830.itch.io/">
+              <img src="./resources/images/sidebar-icons/itch.png" alt="itch.io">
+            </a>
+            <a href="https://devpost.com/Pachrijam">
+              <img src="./resources/images/sidebar-icons/devpost.png" alt="Devpost">
+            </a>
+            <div class="settings">
+              <a href="./pages/settings.html">
+                <img src="./resources/images/sidebar-icons/settings.png" alt="Settings">
+              </a>
+            </div>
           </div>
+          <span class="sidebar-scroll-cue sidebar-scroll-cue-start" aria-hidden="true">‹</span>
+          <span class="sidebar-scroll-cue sidebar-scroll-cue-end" aria-hidden="true">›</span>
         </div>
         <div class="explorer workspace-panel" id="explorer-panel" role="tabpanel" aria-labelledby="explorer-tab" tabindex="0">
           <div class="explorer-resize-handle" aria-hidden="true"></div>

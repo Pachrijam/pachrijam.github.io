@@ -11,6 +11,21 @@ document.getElementById("reloadButton").addEventListener("click", function() {
   location.reload();
 });
 
+// Social link overflow cue ----------------------------------------------------------------------|
+const sidebar = document.querySelector(".sidebar");
+const sidebarScrollArea = document.querySelector(".sidebar-scroll-area");
+
+function updateSidebarScrollCue() {
+  const maximumScroll = Math.max(0, sidebarScrollArea.scrollWidth - sidebarScrollArea.clientWidth);
+  sidebar.classList.toggle("has-overflow", maximumScroll > 1);
+  sidebar.classList.toggle("is-at-start", sidebarScrollArea.scrollLeft <= 1);
+  sidebar.classList.toggle("is-at-end", maximumScroll - sidebarScrollArea.scrollLeft <= 1);
+}
+
+sidebarScrollArea.addEventListener("scroll", updateSidebarScrollCue, { passive: true });
+window.addEventListener("resize", updateSidebarScrollCue);
+updateSidebarScrollCue();
+
 // Workspace panel tabs -------------------------------------------------------------------------|
 const workspaceTabs = Array.from(document.querySelectorAll(".workspace-tab"));
 

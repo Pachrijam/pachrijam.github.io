@@ -60,8 +60,13 @@ body {
   width: 65%;
   object-position: center;
   object-fit: cover;
-  margin: 10px 0 0;
+  margin: 0;
   cursor: pointer;
+}
+
+.sidebar > a {
+  display: block;
+  padding: 10px 0 6px;
 }
 
 .settings {
@@ -167,6 +172,10 @@ body {
     width: 36px;
     height: 36px;
     margin: 0;
+  }
+
+  .sidebar > a {
+    padding: 0;
   }
 
   .sidebar img,
