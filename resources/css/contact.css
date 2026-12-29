@@ -12,7 +12,6 @@ body {
 }
 
 body {
-  min-width: 320px;
   background: transparent;
   color: white;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -184,9 +183,24 @@ body {
 }
 
 @media (max-width: 760px) {
+  .contact-page {
+    padding: 12px;
+  }
+
+  .contact-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
   .contact-title-row {
     flex-wrap: wrap;
     row-gap: 2px;
+  }
+
+  .contact-status {
+    justify-self: start;
+    text-align: left;
+    white-space: normal;
   }
 
   .contact-grid {
@@ -195,5 +209,15 @@ body {
 
   .contact-card-primary {
     grid-column: auto;
+  }
+
+  .contact-button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-actions .contact-button {
+    flex: 1 1 100%;
   }
 }

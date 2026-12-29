@@ -77,12 +77,21 @@ body {
   border-radius: 7px;
 }
 
-.sidebar image {
+.sidebar-scroll-area {
+  display: contents;
+}
+
+.sidebar-scroll-area > a {
+  display: block;
+  padding: 10px 0 6px;
+}
+
+.sidebar-scroll-area > a > img {
   display: block;
   width: 65%;
   object-position: center;
   object-fit: cover;
-  margin-top: 10px;
+  margin: 0;
   cursor: pointer;
 }
 
@@ -884,4 +893,339 @@ body {
 .featured a:focus-visible {
   outline: 2px solid #667fff;
   outline-offset: 3px;
+}
+
+.workspace-tabs {
+  display: none;
+}
+
+.sidebar-scroll-cue {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .homepage-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+  }
+
+  .left-side-container,
+  .center-container,
+  .right-side-container {
+    display: contents;
+  }
+
+  .sidebar {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .sidebar-scroll-area {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 36px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    scrollbar-color: #333 #222;
+  }
+
+  .sidebar.has-overflow .sidebar-scroll-area {
+    justify-content: flex-start;
+  }
+
+  .sidebar-scroll-area > button,
+  .sidebar-scroll-area > a {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+
+  .sidebar-scroll-area > a {
+    padding: 0;
+  }
+
+  .sidebar-scroll-cue {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    z-index: 2;
+    display: grid;
+    width: 28px;
+    place-items: center;
+    color: #667fff;
+    font-size: 22px;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .sidebar-scroll-cue-start {
+    left: 6px;
+    background: linear-gradient(to right, #222 15%, rgba(34, 34, 34, 0));
+  }
+
+  .sidebar-scroll-cue-end {
+    right: 6px;
+    background: linear-gradient(to left, #222 15%, rgba(34, 34, 34, 0));
+  }
+
+  .sidebar.has-overflow:not(.is-at-start) .sidebar-scroll-cue-start,
+  .sidebar.has-overflow:not(.is-at-end) .sidebar-scroll-cue-end {
+    opacity: 1;
+  }
+
+  .sidebar img,
+  .sidebar-scroll-area > a > img {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  .settings {
+    position: static;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-left: 0;
+  }
+
+  .settings img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .workspace-tabs {
+    grid-row: 2;
+    grid-column: 1;
+    display: flex;
+    gap: 4px;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    padding: 4px;
+    border: 2px solid #333;
+    border-radius: 7px;
+    background: #222;
+    transform-origin: center;
+    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
+  }
+
+  .workspace-tabs:hover,
+  .workspace-tabs:focus-within {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+    border-color: #667fff;
+  }
+
+  .workspace-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: #999;
+    font: inherit;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .workspace-tab[aria-selected="true"] {
+    border-color: #4a4a4a;
+    background: #333;
+    color: #fff;
+  }
+
+  .workspace-tab:focus-visible {
+    outline: 2px solid #667fff;
+    outline-offset: 2px;
+  }
+
+  .workspace-tab:hover {
+    border-color: #667fff;
+    color: #fff;
+  }
+
+  .workspace-panel {
+    grid-row: 3;
+    grid-column: 1;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .workspace-panel:not(.is-active) {
+    display: none;
+  }
+
+  .explorer {
+    width: auto !important;
+    height: auto;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+  }
+
+  .explorer.is-collapsed {
+    width: auto !important;
+    padding: 10px;
+  }
+
+  .explorer.is-collapsed > :not(.explorer-resize-handle) {
+    visibility: visible;
+  }
+
+  #menu-toggle,
+  #sub-menu-toggle,
+  .menu-files-inner > .file-item,
+  .sub-menu-files-inner > .file-item {
+    min-height: 44px;
+  }
+
+  .main-display {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 10px;
+  }
+
+  #codePre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal {
+    width: auto;
+    height: auto !important;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .terminal.is-collapsed {
+    height: auto !important;
+    padding: 10px;
+  }
+
+  .terminal.is-collapsed > :not(.terminal-resize-handle) {
+    visibility: visible;
+  }
+
+  .text-banner {
+    flex-wrap: wrap;
+    align-items: center;
+    max-height: none;
+  }
+
+  .terminal h1 {
+    width: auto;
+    margin: 0;
+    padding: 4px 8px;
+  }
+
+  .terminal h2,
+  .terminal h3 {
+    margin: 0;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .terminal-output #terminalPrompt,
+  .terminal-prompt {
+    flex-wrap: wrap;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-input {
+    flex: 1 1 100px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .featured {
+    width: auto !important;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    cursor: default;
+  }
+
+  .featured-content {
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  .featured iframe {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .explorer-resize-handle,
+  .terminal-resize-handle,
+  .featured-resize-handle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-scroll-cue,
+  .workspace-tabs,
+  .workspace-tab {
+    transition: none;
+  }
+
+  .workspace-tabs:hover,
+  .workspace-tabs:focus-within {
+    transform: none;
+    filter: none;
+  }
 }

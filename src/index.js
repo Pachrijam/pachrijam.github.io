@@ -11,6 +11,68 @@ document.getElementById("reloadButton").addEventListener("click", function() {
   location.reload();
 });
 
+// Social link overflow cue ----------------------------------------------------------------------|
+const sidebar = document.querySelector(".sidebar");
+const sidebarScrollArea = document.querySelector(".sidebar-scroll-area");
+
+function updateSidebarScrollCue() {
+  const maximumScroll = Math.max(0, sidebarScrollArea.scrollWidth - sidebarScrollArea.clientWidth);
+  sidebar.classList.toggle("has-overflow", maximumScroll > 1);
+  sidebar.classList.toggle("is-at-start", sidebarScrollArea.scrollLeft <= 1);
+  sidebar.classList.toggle("is-at-end", maximumScroll - sidebarScrollArea.scrollLeft <= 1);
+}
+
+sidebarScrollArea.addEventListener("scroll", updateSidebarScrollCue, { passive: true });
+window.addEventListener("resize", updateSidebarScrollCue);
+updateSidebarScrollCue();
+
+// Workspace panel tabs -------------------------------------------------------------------------|
+const workspaceTabs = Array.from(document.querySelectorAll(".workspace-tab"));
+
+function activateWorkspaceTab(selectedTab, moveFocus = false) {
+  workspaceTabs.forEach((tab) => {
+    const isSelected = tab === selectedTab;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    tab.setAttribute("aria-selected", String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1;
+    panel.classList.toggle("is-active", isSelected);
+  });
+
+  if (moveFocus) {
+    selectedTab.focus();
+  }
+}
+
+function activateEditorOnMobile(moveFocus) {
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    activateWorkspaceTab(document.getElementById("editor-tab"), moveFocus);
+  }
+}
+
+workspaceTabs.forEach((tab) => {
+  tab.addEventListener("click", () => activateWorkspaceTab(tab));
+});
+
+document.querySelector(".workspace-tabs").addEventListener("keydown", (event) => {
+  const currentIndex = workspaceTabs.indexOf(event.target);
+  let nextIndex;
+
+  if (event.key === "ArrowRight") {
+    nextIndex = (currentIndex + 1) % workspaceTabs.length;
+  } else if (event.key === "ArrowLeft") {
+    nextIndex = (currentIndex - 1 + workspaceTabs.length) % workspaceTabs.length;
+  } else if (event.key === "Home") {
+    nextIndex = 0;
+  } else if (event.key === "End") {
+    nextIndex = workspaceTabs.length - 1;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  activateWorkspaceTab(workspaceTabs[nextIndex], true);
+});
+
 // Explorer file toggling, folder toggling, and subfolder toggling -----------------------------|
 const menuToggle = document.getElementById("menu-toggle");
 const subMenuToggle = document.getElementById("sub-menu-toggle");
@@ -211,7 +273,9 @@ markdownRunButton.addEventListener("click", () => {
 
 // explorer file click handler -----------------------------------------------------------------|
 document.querySelectorAll(".file-item").forEach((button) => {
-  button.addEventListener("click", async () => {
+  button.addEventListener("click", async (event) => {
+    const moveFocus = event.isTrusted;
+
     try {
       const response = await fetch(button.dataset.file);
       if (!response.ok) {
@@ -251,10 +315,12 @@ document.querySelectorAll(".file-item").forEach((button) => {
       if (languages[extension]) {
         hljs.highlightElement(fileContent);
       }
+      activateEditorOnMobile(moveFocus);
     } catch (error) {
       console.error(error);
       // file load error
       fileContent.textContent = "Could not load file. Check the path.";
+      activateEditorOnMobile(moveFocus);
     }
   });
 });
