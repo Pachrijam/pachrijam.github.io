@@ -2,18 +2,41 @@
   <img src="./documentation/README/title.png"/>
 </a>
 
-## Welcome to my Personal Website
+<h1 align="center">
+  Welcome to my Personal Website!
+</h1>
 
-This repository contains the source for [Paul Allen's portfolio website](https://pachrijam.github.io/), a responsive portfolio presented as an interactive developer workspace. Browse projects, a resume, and personal information through the Explorer, or use the Terminal and Featured panels.
+<img src="./documentation/README/home.jpeg">
+
+This repository contains the source code for [Paul Allen's portfolio website](https://pachrijam.github.io/), a responsive portfolio presented as an interactive developer workspace. Browse projects, a resume, and personal information through the "Explorer", or use the "Terminal" and "Featured" panels.
 
 ## Features
 
-- **Explorer:** Browse portfolio content, including an about page, resume, projects, contact information, blog, hobbies, and weather.
-- **Editor:** View source files with syntax highlighting and use **Run** to open supported previews.
-- **Terminal:** Use portfolio-specific commands to navigate and open Explorer files.
-- **Featured:** View selected media and project highlights.
-- **Responsive workspace:** Switch between panels on smaller screens and resize or collapse panels on larger screens.
-- **Settings page:** Open the dedicated settings page from the sidebar.
+<video controls>
+  <source src="./documentation/README/terminal_demo.mp4" type="video/mp4">
+</video>
+
+<p>
+  <strong>Explorer:</strong> Browse portfolio content, including an about page, resume, projects, contact information, blog, hobbies, and weather
+</p>
+<p>
+  <strong>Editor:</strong> View source files with syntax highlighting.
+</p>
+<p>
+  <strong>Run</strong> opens supported previews.
+</p>
+<p>
+  <strong>Terminal:</strong> Uses portfolio-specific commands to navigate and open Explorer files.
+</p>
+<p>
+  <strong>Featured:</strong> View selected media and project highlights.
+</p>
+<p>
+  <strong>Responsive workspace:</strong> Switch between panels on smaller screens and resize or collapse panels on larger screens.
+</p>
+<p>
+  <strong>Settings page:</strong> Open the dedicated settings page from the sidebar.
+</p>
 
 ## Tech Stack
 
