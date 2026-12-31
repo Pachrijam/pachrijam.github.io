@@ -110,3 +110,40 @@ For example, `run projects` opens the projects preview. File names can be entere
     ├── settings.js
     └── terminal.js
 ```
+
+## What I learned
+
+<p>
+  In the process of creating this website I learnewd, refined, and improved these skills:
+</p>
+
+- Constant Integration & Constant Deployment (simple)
+- GitHub, specifically pull requests, issues, and branching
+- UI/UX
+- copilot fusion
+- html5
+- css3
+- agent orchestration and evaluting
+- compatibility across multiple viewports
+- balsamiq
+- javaScript
+
+## Takeaways
+<p>
+  I did this project towards the end of my freshman fall semester and it really helped my solidfy my understanding of html, css, and basic non-framework development. However I feel that I still haven't gained more insight into how to use javascript or more complex css features i.e. "@". I will solidfy my understanding of js through freecodecamp and css I can learn more features on the fly.
+</p>
+
+## What's Next
+
+<p>
+  Here are a list of things for me to either improve or just learn in general:
+</p>
+
+- Development using a framework (node, react, etc)
+- backend languages such as php, njs, etc.
+- minimizing token usage by using anthropics prompt documentation
+- more comformatibility in js, use freecodecamp
+- use of figma for web design
+- more professional workflows using github actions.
+- More javaScript should be written by hand
+- better css files, spread apart, comments when necessary
