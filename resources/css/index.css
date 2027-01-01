@@ -389,7 +389,7 @@ body {
   margin-top: 10px;
   padding-left: 10px;
   flex: 1;
-  scrollbar-color: #333 #111;
+  scrollbar-color: #333 #222;
 }
 
 .codeContainer {
@@ -722,7 +722,7 @@ body {
   min-height: 0;
   overflow-y: scroll;
   padding: 10px 10px 10px 16px;
-  scrollbar-color: #333 #111;
+  scrollbar-color: #333 #222;
 }
 
 .featured::after {
