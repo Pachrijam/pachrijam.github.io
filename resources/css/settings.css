@@ -130,6 +130,7 @@ body {
 }
 
 .settings-option {
+  --settings-option-image: url("../images/bgs/b&w_bg_1.jpg");
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -141,7 +142,7 @@ body {
   background-color: #222;
   background-image:
     linear-gradient(rgba(34, 34, 34, 10), rgba(34, 34, 34, 0.88)),
-    url("../images/bgs/b&w_bg_3.jpg");
+    var(--settings-option-image);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -151,6 +152,18 @@ body {
   text-align: left;
   cursor: pointer;
   transition: transform 180ms ease, filter 180ms ease;
+}
+
+.settings-option:nth-child(2) {
+  --settings-option-image: url("../images/bgs/b&w_bg_2.jpg");
+}
+
+.settings-option:nth-child(3) {
+  --settings-option-image: url("../images/bgs/b&w_bg_3.jpg");
+}
+
+.settings-option:nth-child(4) {
+  --settings-option-image: url("../images/bgs/b&w_bg_4.jpg");
 }
 
 .settings-option:hover,
@@ -165,8 +178,19 @@ body {
 }
 
 .settings-option-arrow {
+  display: block;
   font-size: 1.6em;
   line-height: 1;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.settings-option:hover .settings-option-arrow,
+.settings-option:focus-visible .settings-option-arrow {
+  color: #3794ff;
+}
+
+.settings-option.is-expanded .settings-option-arrow {
+  transform: rotate(90deg);
 }
 
 @media (max-width: 760px) {

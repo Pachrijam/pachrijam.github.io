@@ -8,3 +8,10 @@
 document.getElementById("reloadButton").addEventListener("click", function() {
   location.reload();
 });
+
+// settings option arrows ----------------------------------------------------------------------|
+document.querySelectorAll(".settings-option").forEach(function(button) {
+  button.addEventListener("click", function() {
+    button.classList.toggle("is-expanded");
+  });
+});
