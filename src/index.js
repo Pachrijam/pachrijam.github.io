@@ -3,13 +3,58 @@
   loading of the page, as well as the main display of the homepage. 
   This includes the reload button, menu toggling in the explorer tab, 
   resizing/collapse divs through dragging, and displaying code to the
-  main content area dynamically.
+  main content area dynamically, plus applying the selected editor
+  background.
 */ 
 
 // reload button -------------------------------------------------------------------------------|
 document.getElementById("reloadButton").addEventListener("click", function() {
   location.reload();
 });
+
+// Editor panel background preference ----------------------------------------------------------|
+const editorPanel = document.getElementById("editor-panel");
+const editorBackgroundPreferenceKey = "editorBackground";
+const defaultEditorBackgroundFilename = "b&w_bg_3.jpg";
+
+function isSupportedEditorBackground(filename) {
+  return typeof filename === "string" &&
+    filename.length > 0 &&
+    filename.indexOf("/") === -1 &&
+    filename.indexOf("\\") === -1 &&
+    /\.(avif|bmp|gif|jpe?g|png|svg|webp)$/i.test(filename);
+}
+
+fetch("./resources/images/bgs/backgrounds.json")
+  .then(function(response) {
+    if (!response.ok) {
+      throw new Error("Background index request failed with status " + response.status);
+    }
+    return response.json();
+  })
+  .then(function(backgroundFilenames) {
+    if (!Array.isArray(backgroundFilenames) ||
+        backgroundFilenames.length === 0 ||
+        backgroundFilenames.some(function(filename) {
+          return !isSupportedEditorBackground(filename);
+        })) {
+      throw new Error("Background index contains no supported image filenames.");
+    }
+
+    const savedFilename = localStorage.getItem(editorBackgroundPreferenceKey);
+    const selectedFilename = backgroundFilenames.includes(savedFilename)
+      ? savedFilename
+      : backgroundFilenames.includes(defaultEditorBackgroundFilename)
+        ? defaultEditorBackgroundFilename
+        : backgroundFilenames[0];
+    editorPanel.style.setProperty(
+      "--editor-panel-background",
+      'url("../images/bgs/' + encodeURIComponent(selectedFilename) + '")'
+    );
+  })
+  .catch(function(error) {
+    console.error("Failed to apply the saved editor background.", error);
+  });
 
 // Social link overflow cue ----------------------------------------------------------------------|
 const sidebar = document.querySelector(".sidebar");

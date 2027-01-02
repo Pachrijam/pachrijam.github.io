@@ -37,10 +37,17 @@ This repository contains the source code for [Paul Allen's portfolio website](ht
 <p>
   <strong>Settings page:</strong> Open the dedicated settings page from the sidebar.
 </p>
+<p>
+  <strong>Background picker:</strong> Choose an editor background from a scrollable image carousel; choices persist when returning to the homepage.
+</p>
 
 ## Tech Stack
 
-The site is built with HTML, CSS, and vanilla JavaScript, with no build step or package installation required. It loads Highlight.js for syntax highlighting, Marked and DOMPurify for Markdown previews, and PDF.js for the resume preview through CDNs. Weather previews retrieve data from the National Weather Service and Open-Meteo.
+The site is built with HTML, CSS, and vanilla JavaScript, with no package installation required. A small Python script generates the background image index before GitHub Pages deployment. The site loads Highlight.js for syntax highlighting, Marked and DOMPurify for Markdown previews, and PDF.js for the resume preview through CDNs. Weather previews retrieve data from the National Weather Service and Open-Meteo.
+
+## Background Images
+
+Add supported image files (`.avif`, `.bmp`, `.gif`, `.jpeg`, `.jpg`, `.png`, `.svg`, or `.webp`) to `resources/images/bgs`. The Pages workflow regenerates the carousel image index and deploys on pushes to `main`. To refresh the index for a local preview, run `python src/generate_background_manifest.py`.
 
 ## Terminal Commands
 
@@ -82,12 +89,14 @@ For example, `run projects` opens the projects preview. File names can be entere
 │   │   └── weather.css
 │   └── images
 │       ├── bgs
+│       │   └── backgrounds.json
 │       ├── explorer
 │       ├── favicon.png
 │       ├── featured-previews
 │       ├── sidebar-icons
 │       └── terminal
 └── src
+    ├── generate_background_manifest.py
     ├── contact.js
     ├── explorer-code-files
     │   ├── about.md

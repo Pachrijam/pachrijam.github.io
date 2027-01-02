@@ -154,16 +154,82 @@ body {
   transition: transform 180ms ease, filter 180ms ease;
 }
 
-.settings-option:nth-child(2) {
+.settings-option:nth-of-type(2) {
   --settings-option-image: url("../images/bgs/b&w_bg_2.jpg");
 }
 
-.settings-option:nth-child(3) {
+.settings-option:nth-of-type(3) {
   --settings-option-image: url("../images/bgs/b&w_bg_3.jpg");
 }
 
-.settings-option:nth-child(4) {
+.settings-option:nth-of-type(4) {
   --settings-option-image: url("../images/bgs/b&w_bg_4.jpg");
+}
+
+.background-carousel {
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 7px;
+  background-color: rgba(34, 34, 34, 0.9);
+}
+
+.background-carousel[hidden] {
+  display: none;
+}
+
+.background-carousel-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #666 #222;
+  overscroll-behavior-x: contain;
+}
+
+.background-choice {
+  display: flex;
+  flex: 0 0 clamp(180px, 28vw, 280px);
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #666;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.background-choice img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.background-choice[aria-pressed="true"] {
+  border-color: #3794ff;
+  outline: 2px solid #3794ff;
+  outline-offset: 1px;
+}
+
+.background-choice:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.background-carousel-status {
+  margin: 10px 4px 0;
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+.background-carousel-status:empty {
+  display: none;
 }
 
 .settings-option:hover,
