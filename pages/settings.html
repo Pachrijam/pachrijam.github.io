@@ -53,6 +53,28 @@
         </div>
         <div class="main">
           <h1>Settings</h1>
+          <section class="settings-options" aria-label="Settings options">
+            <button id="change-background-option" class="settings-option" type="button" aria-expanded="false" aria-controls="background-carousel">
+              <span>Change Background</span>
+              <span class="settings-option-arrow" aria-hidden="true">›</span>
+            </button>
+            <div id="background-carousel" class="background-carousel" role="region" aria-label="Background selection" hidden>
+              <div id="background-carousel-track" class="background-carousel-track" role="group" aria-label="Available backgrounds"></div>
+              <p id="background-carousel-status" class="background-carousel-status" role="status"></p>
+            </div>
+            <button class="settings-option" type="button">
+              <span>Light/Dark Mode</span>
+              <span class="settings-option-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="settings-option" type="button">
+              <span>Change Theme</span>
+              <span class="settings-option-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="settings-option" type="button">
+              <span>Give Feedback</span>
+              <span class="settings-option-arrow" aria-hidden="true">›</span>
+            </button>
+          </section>
         </div>
       </div>
     </div>
