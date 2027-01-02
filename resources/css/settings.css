@@ -123,6 +123,52 @@ body {
   font-weight: 100;
 }
 
+.settings-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 1px solid #666;
+  border-radius: 7px;
+  background-color: #222;
+  background-image:
+    linear-gradient(rgba(34, 34, 34, 10), rgba(34, 34, 34, 0.88)),
+    url("../images/bgs/b&w_bg_3.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: white;
+  font: inherit;
+  font-size: 1.2rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.settings-option:hover,
+.settings-option:focus-visible {
+  transform: scale(1.01);
+  filter: brightness(1.08);
+}
+
+.settings-option:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.settings-option-arrow {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
 @media (max-width: 760px) {
   html,
   body {
@@ -206,5 +252,10 @@ body {
     margin: 0 8px 8px;
     padding: 16px;
     overflow: visible;
+  }
+
+  .settings-option {
+    min-height: 54px;
+    font-size: 1rem;
   }
 }
